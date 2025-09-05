@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中华巴洛克纹样数据库</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #A0522D;
+            --light-bg: #FFF8DC;
+            --dark-bg: #F5E8C8;
+            --text-color: #333;
+            --shadow: 0 4px 12px rgba(139, 69, 19, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimSun', 'Noto Serif SC', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #F9F5EB 0%, #F5E8C8 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 分类导航 */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 纹样网格布局 */
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pattern-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary-color);
+        }
+
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+        }
+
+        .pattern-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .pattern-content {
+            padding: 1.5rem;
+        }
+
+        .pattern-title {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: bold;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 0.8rem;
+        }
+
+        .pattern-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .pattern-download {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .pattern-download:hover {
+            background: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        /* 分类标题 */
+        .category-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .patterns-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .category-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 200px;
+            }
+        }
+
+        /* 页脚样式 */
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem 0;
+            color: #666;
+            border-top: 1px solid var(--secondary-color);
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pattern-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>中华巴洛克纹样数据库</h1>
+            <p>探索传统建筑中的精美纹样，感受中西文化交融的艺术魅力</p>
+        </div>
+
+        <div class="category-nav">
+            <button class="category-btn active" data-category="all">全部纹样</button>
+            <button class="category-btn" data-category="plant">植物纹样</button>
+            <button class="category-btn" data-category="animal">动物纹样</button>
+            <button class="category-btn" data-category="geometric">几何纹样</button>
+        </div>
+
+        <div id="all" class="category-section">
+            <h2 class="category-title">全部纹样精选</h2>
+            <div class="patterns-grid">
+
+                <div class="pattern-card" data-category="植">
+                    <img src="images/plant_peony.png" class="pattern-image" alt="牡丹纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">牡丹纹</h3>
+                        <p class="pattern-description">富贵荣华、繁荣昌盛是牡丹最核心、最广为人知的寓意，牡丹花型硕大饱满、色彩艳丽，天然给人以富丽堂皇之感</p>
+                        <a href="files/peony.psd" class="pattern-download" download>牡丹纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="植">
+                    <img src="images/plant_grape.png" class="pattern-image" alt="葡萄纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">葡萄纹</h3>
+                        <p class="pattern-description">葡萄果实成串，颗粒繁多且饱满，天然成为生育力、子孙绵延、家族兴旺的绝佳象征，多子多福，家族兴盛</p>
+                        <a href="files/grape.psd" class="pattern-download" download>葡萄纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="植">
+                    <img src="images/plant_lotus.png" class="pattern-image" alt="莲花纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">莲花纹</h3>
+                        <p class="pattern-description">纯净无染、超脱世俗是荷花最本质的象征，莲花生于淤泥沼泽，却开洁净之花，散发清香</p>
+                        <a href="files/lotus.psd" class="pattern-download" download>莲花纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="植">
+                    <img src="images/plant_bay_laurel.png" class="pattern-image" alt="月桂纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">月桂纹</h3>
+                        <p class="pattern-description">月桂纹样常用来象征成功、成就、认可和至高荣誉，代表通过努力和胜利赢得的安宁状态</p>
+                        <a href="files/bay_laurel.psd" class="pattern-download" download>月桂纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="植">
+                    <img src="images/plant_acanthus.png" class="pattern-image" alt="茛苕纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">茛苕纹</h3>
+                        <p class="pattern-description">茛苕最核心、最古老的象征意义是永生，重生与不朽，其茂盛、卷曲、充满生机的形态让人联想到生长、繁荣和丰饶</p>
+                        <a href="files/acanthus.psd" class="pattern-download" download>茛苕纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="动">
+                    <img src="images/animal_bat.png" class="pattern-image" alt="蝙蝠纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">蝙蝠纹</h3>
+                        <p class="pattern-description">蝙蝠最核心、最深厚的象征意义是'福气盈门'与'吉祥如意'，其倒悬栖息被赋予了'福到（倒）'与'化险为夷'的深刻内涵</p>
+                        <a href="files/bat.psd" class="pattern-download" download>蝙蝠纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="动">
+                    <img src="images/animal_sheep.png" class="pattern-image" alt="羊纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">羊纹</h3>
+                        <p class="pattern-description">'三阳开泰'是万象更新、兴旺发达的象征，是吉祥文化的典型体现，蕴含生机勃勃的意思</p>
+                        <a href="files/sheep.psd" class="pattern-download" download>羊纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="动">
+                    <img src="images/animal_fish.png" class="pattern-image" alt="鱼纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">鱼纹</h3>
+                        <p class="pattern-description">鱼象征盈余积累，祈愿家财岁岁丰足，莲花应四时，鱼水共生，寓意福运连年不绝</p>
+                        <a href="files/fish.psd" class="pattern-download" download>鱼纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="动">
+                    <img src="images/animal_phoenix.png" class="pattern-image" alt="凤纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">凤纹</h3>
+                        <p class="pattern-description">'丹凤朝阳'是中国传统吉祥图案之一，寓有完美、吉祥、前途光明的含义，象征美好、幸福</p>
+                        <a href="files/phoenix.psd" class="pattern-download" download>凤纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="动">
+                    <img src="images/animal_deercrane.png" class="pattern-image" alt="鹿鹤纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">鹿鹤纹</h3>
+                        <p class="pattern-description">'鹿鹤同春'作为中国传统吉祥纹饰，寄寓着对普天之下春意盎然的赞美，传递出延年益寿、福禄双至的祥瑞祝福</p>
+                        <a href="files/deer_crane.psd" class="pattern-download" download>鹿鹤纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="几">
+                    <img src="images/geometric_fangsheng_pattern.png" class="pattern-image" alt="方胜纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">方胜纹</h3>
+                        <p class="pattern-description">方胜纹具有同心相连的形态、对称连续的结构，表达了人们对幸福生活、美满婚姻的渴求和希冀</p>
+                        <a href="files/fangsheng_pattern.psd" class="pattern-download" download>方胜纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="几">
+                    <img src="images/geometric_shou_pattern.png" class="pattern-image" alt="寿字纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">寿字纹</h3>
+                        <p class="pattern-description">寿字纹的核心象征是'长寿安康'，字形圆融无角代表'福寿圆满'，长形篆体则寓意'寿比南山'</p>
+                        <a href="files/shou.psd" class="pattern-download" download>寿字纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="几">
+                    <img src="images/geometric_aquarius.png" class="pattern-image" alt="宝瓶纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">宝瓶纹</h3>
+                        <p class="pattern-description">在西方文化中，宝瓶纹的核心象征是'丰饶'与'神圣'，在基督教艺术中代表'圣杯'，寓意神圣恩典与救赎</p>
+                        <a href="files/aquarius.psd" class="pattern-download" download>宝瓶纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="几">
+                    <img src="images/geometric_seashell.png" class="pattern-image" alt="贝壳纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">贝壳纹</h3>
+                        <p class="pattern-description">贝壳纹的核心象征是'财富'与'庇护'，其天然螺旋结构代表'生生不息'，内壁光滑的质感象征'聚财纳福'</p>
+                        <a href="files/seashell.psd" class="pattern-download" download>贝壳纹矢量文件</a>
+                    </div>
+                </div>
+
+                <div class="pattern-card" data-category="几">
+                    <img src="images/geometric_coins_pattern.png" class="pattern-image" alt="铜钱纹">
+                    <div class="pattern-content">
+                        <h3 class="pattern-title">铜钱纹</h3>
+                        <p class="pattern-description">铜钱纹的核心寓意是'财富'与'流通'，外圆内方的造型象征'天圆地方'，成串出现时代表'连绵不绝'的财运</p>
+                        <a href="files/coin_pattern.psd" class="pattern-download" download>铜钱纹矢量文件</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>最后更新日期：2025-09-05 | 尔滨宝藏团队 © 2024</p>
+        </div>
+    </div>
+
+    <script>
+        // 简单的分类过滤功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const patternCards = document.querySelectorAll('.pattern-card');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const category = button.getAttribute('data-category');
+                    
+                    // 更新按钮状态
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // 显示对应分类的卡片
+                    patternCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
